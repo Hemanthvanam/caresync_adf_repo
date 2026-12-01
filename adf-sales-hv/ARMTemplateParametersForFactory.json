@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-sales-hv"
+		},
+		"LS_ADLS_Caresync_properties_typeProperties_url": {
+			"value": "https://stsalesadfhv.dfs.core.windows.net/"
+		},
+		"LS_Caresync_KeyVault_properties_typeProperties_baseUrl": {
+			"value": "https://Caresync-Keywalt.vault.azure.net/"
+		},
+		"LS_PostgreSql_Caresync_properties_typeProperties_server": {
+			"value": "ep-falling-shape-bit1c4w7-pooler.c-5.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_PostgreSql_Caresync_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"LS_PostgreSql_Caresync_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		}
+	}
+}

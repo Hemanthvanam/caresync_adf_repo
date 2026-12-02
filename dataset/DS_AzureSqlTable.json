@@ -1,0 +1,8 @@
+{
+	"name": "DS_AzureSqlTable",
+	"properties": {
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	}
+}

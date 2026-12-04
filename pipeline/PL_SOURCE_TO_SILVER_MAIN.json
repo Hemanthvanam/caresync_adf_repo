@@ -75,6 +75,10 @@
 									"table_id": {
 										"value": "@item().table_id",
 										"type": "Expression"
+									},
+									"run_id": {
+										"value": "@pipeline().RunId",
+										"type": "Expression"
 									}
 								}
 							}
@@ -98,6 +102,17 @@
 							"typeProperties": {
 								"scripts": [
 									{
+										"parameters": [
+											{
+												"name": "run_id",
+												"type": "String",
+												"value": {
+													"value": "@pipeline().RunId",
+													"type": "Expression"
+												},
+												"direction": "Input"
+											}
+										],
 										"type": "Query",
 										"text": {
 											"value": "insert into ctrl.audit_log(adf_run_id,table_id,stage,status,start_time) values('@{pipeline().RunId}',@{item().table_id},'Source_to_Silver','IN_PROGRESS',SYSUTCDATETIME())",

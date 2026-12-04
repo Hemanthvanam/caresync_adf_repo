@@ -305,7 +305,7 @@
 							"source": {
 								"type": "PostgreSqlV2Source",
 								"query": {
-									"value": "select * from public.@{activity('Read Table Details').output.firstRow.source_table_name}",
+									"value": "select * from public.@{activity('Read Table Details').output.firstRow.source_table_name}\r\n@{if(\r\n    equals(activity('Read Table Details').output.firstRow.load_type, 'FULL'),\r\n    '',\r\n    concat(\r\n        ' where ',\r\n        coalesce(activity('Read Table Details').output.firstRow.watermark_column, ''),\r\n        ' > ''',\r\n        coalesce(variables('watermark_value'), ''),\r\n        ''''\r\n    )\r\n)}",
 									"type": "Expression"
 								},
 								"queryTimeout": "02:00:00"
@@ -362,7 +362,7 @@
 						"typeProperties": {
 							"variableName": "start_time",
 							"value": {
-								"value": "@formatDateTime(utcNow(),'yyyy-MM-dd_hh:mm:ss')",
+								"value": "@formatDateTime(utcNow(),'yyyy-MM-dd_HH:mm:ss')",
 								"type": "Expression"
 							}
 						}
@@ -513,7 +513,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"expression": {
-								"value": "@not(equals(activity('Read Table Details').output.firstRow,'FULL'))",
+								"value": "@not(equals(activity('Read Table Details').output.firstRow.load_type,'FULL'))",
 								"type": "Expression"
 							},
 							"ifTrueActivities": [
@@ -587,7 +587,7 @@
 						"userProperties": [],
 						"typeProperties": {
 							"expression": {
-								"value": "@not(equals(activity('Read Table Details').output.firstRow,'FULL'))",
+								"value": "@not(equals(activity('Read Table Details').output.firstRow.load_type,'FULL'))",
 								"type": "Expression"
 							},
 							"ifTrueActivities": [
@@ -612,7 +612,7 @@
 											{
 												"type": "Query",
 												"text": {
-													"value": "update watermark set watermark_value=SYSUTCDATETIME();",
+													"value": "UPDATE ctrl.watermark \nSET watermark_value = SYSUTCDATETIME() \nWHERE table_id = @{pipeline().parameters.table_id};",
 													"type": "Expression"
 												}
 											}

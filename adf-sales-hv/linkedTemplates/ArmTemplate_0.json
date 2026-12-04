@@ -491,7 +491,7 @@
 								{
 									"type": "Query",
 									"text": {
-										"value": "update ctrl.auditLog set status='SUCCESS',end_time=SYSUTCDATETIME(),records_written=@{activity('Bronze_to_Silver').output.runOutput}  where adf_run_id='@{pipeline().RunId}' and table_id=pipeline().parameters.table_id",
+										"value": "update ctrl.audit_log set status='SUCCESS',end_time=SYSUTCDATETIME(),records_written=@{activity('Bronze_to_Silver').output.runOutput}  where adf_run_id='@{pipeline().parameters.run_id}' and table_id=@{pipeline().parameters.table_id}",
 										"type": "Expression"
 									}
 								}
@@ -507,6 +507,9 @@
 					"table_id": {
 						"type": "string",
 						"defaultValue": "1"
+					},
+					"run_id": {
+						"type": "string"
 					}
 				},
 				"variables": {
@@ -676,6 +679,10 @@
 											"table_id": {
 												"value": "@item().table_id",
 												"type": "Expression"
+											},
+											"run_id": {
+												"value": "@pipeline().RunId",
+												"type": "Expression"
 											}
 										}
 									}
@@ -699,6 +706,17 @@
 									"typeProperties": {
 										"scripts": [
 											{
+												"parameters": [
+													{
+														"name": "run_id",
+														"type": "String",
+														"value": {
+															"value": "@pipeline().RunId",
+															"type": "Expression"
+														},
+														"direction": "Input"
+													}
+												],
 												"type": "Query",
 												"text": {
 													"value": "insert into ctrl.audit_log(adf_run_id,table_id,stage,status,start_time) values('@{pipeline().RunId}',@{item().table_id},'Source_to_Silver','IN_PROGRESS',SYSUTCDATETIME())",

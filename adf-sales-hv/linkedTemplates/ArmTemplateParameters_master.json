@@ -8,6 +8,18 @@
 		"LS_ADLS_Caresync_properties_typeProperties_url": {
 			"value": "https://stsalesadfhv.dfs.core.windows.net/"
 		},
+		"LS_AzureDatabricks_properties_typeProperties_existingClusterId": {
+			"value": "1202-092240-853casuz"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_server": {
+			"value": "azure-caresync-server.database.windows.net"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_database": {
+			"value": "sql-db-caresync"
+		},
+		"LS_AzureSqlDatabase_properties_typeProperties_userName": {
+			"value": "caresync-server"
+		},
 		"LS_Caresync_KeyVault_properties_typeProperties_baseUrl": {
 			"value": "https://Caresync-Keywalt.vault.azure.net/"
 		},
